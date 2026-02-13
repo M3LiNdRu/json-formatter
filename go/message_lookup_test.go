@@ -49,4 +49,32 @@ var _ = Describe("MessageLookup", func() {
 			})
 		})
 	})
+
+	Context("MessageLookup.processRule", func() {
+		var rule messages.Rule
+
+		BeforeEach(func() {
+			rule = messages.Rule{}
+		})
+
+		When("the rule contains tags", func() {
+			var tag messages.Tag
+
+			BeforeEach(func() {
+				tag = messages.Tag{
+					Id:   "rule-tag-id",
+					Name: "@rule-tag",
+				}
+
+				rule.Tags = []*messages.Tag{
+					&tag,
+				}
+			})
+
+			It("processes rule's tags", func() {
+				ml.processRule(&rule)
+				Expect(ml.LookupTag("rule-tag-id")).To(Equal(&tag))
+			})
+		})
+	})
 })
