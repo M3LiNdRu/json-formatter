@@ -113,6 +113,7 @@ func (ml *MessageLookup) processTags(tags []*messages.Tag) {
 
 func (ml *MessageLookup) processRule(rule *messages.Rule) {
 	if rule != nil {
+		ml.processTags(rule.Tags)
 		for _, ruleChild := range rule.Children {
 			ml.processBackground(ruleChild.Background)
 			ml.processScenario(ruleChild.Scenario)
