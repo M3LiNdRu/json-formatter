@@ -19,6 +19,12 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 
 ### Fixed
 
+## [19.0.1] - 2026-02-18
+
+### Fixed
+* [Go] Add rule tag lookup in MessageLookup
+
+
 ## [19.0.0] - 2021-07-08
 
 ### Changed
